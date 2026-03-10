@@ -54,3 +54,38 @@ Data: ${medicao.data.toLocaleString("pt-BR")}
 Status: ${medicao.status}
 `;
 }
+
+const medicao1 = criarMedicao(
+  1,
+  sensorMotorA,
+  75,
+  new Date()
+);
+const medicao2 = criarMedicao(
+  2,
+  sensorMotorA,
+  95,
+  new Date()
+);
+console.log("=== MEDIÇÃO 1 ===");
+console.log(exibirMedicao(medicao1));
+console.log("=== MEDIÇÃO 2 ===");
+console.log(exibirMedicao(medicao2));
+
+
+function listarAlertas(medicoes: Medicao[]): Medicao[] {
+  return medicoes.filter((m) => m.status === "alerta" || m.status === "critico");
+}
+
+
+function listarPorSensor(
+  medicoes: Medicao[],
+  sensor: Sensor
+): Medicao[] {
+  return medicoes.filter((m) => m.sensor.id === sensor.id);
+}
+
+
+const medicoes: Medicao[] = [];
+medicoes.push(medicao1);
+medicoes.push(medicao2);
